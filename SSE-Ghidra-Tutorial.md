@@ -80,6 +80,7 @@ Some mods use hardcoded addresses, for example FSMP: https://github.com/DaymareO
 * CommonLibSSE: https://github.com/Ryan-rsm-McKenzie/CommonLibSSE
 * CommonLibSSE-NG: https://github.com/CharmedBaryon/CommonLibSSE-NG
 * SKSE: https://skse.silverlock.org/
+
 For the project justifying this tutorial, I'm looking at 3 addresses for Skyrim 1.5.97 defined in the FSMP Offsets.h file above:
 
 * 0x003D87B0: BSFaceGenNiNode_SkinAllGeometry
