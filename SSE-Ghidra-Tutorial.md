@@ -1,15 +1,15 @@
 # Tutorial
-The goal of this tutorial is to describe how to install a setup to retro-engineer skyrim, and show basic examples of how to do it.
+The goal of this tutorial is to describe how to install a setup to reverse-engineer skyrim, and show basic examples of how to do it.
 
 ## Setup
 ### Install Ghidra
-Ghidra is an open-source java software retro-engineering suite of tools. It will work on Windows, Linux, MacOS.
+Ghidra is an open-source java software reverse-engineering suite of tools. It will work on Windows, Linux, MacOS.
 https://ghidra-sre.org/
 
 At the time of this writing, I'm using ghidra_10.2.3_PUBLIC.
 
 ### Steamless skyrim.exe
-You need to steamless the skyrim executable to be able to retro-engineer it efficiently.
+You need to steamless the skyrim executable to be able to reverse-engineer it efficiently.
 Here is the software: https://github.com/atom0s/Steamless/releases
 
 Then apply it on your skyrim executable, produce the steamlessed version and save it. We will work on this one.
@@ -39,6 +39,12 @@ About the messages:
 
 * "Skipping library which is the wrong architecture:": you can ignore these messages.
 * "failed to create WEVTResource at [address]: Failed to resolve data length for WEVTResource": I have no idea what it means. **If you know, please let me know.**
+
+### Set your compiler
+
+Ghidra does not properly detect the compiler type and will mark it as `unknown`. Change it to `visualstudio:unknown`. This can be found in the Code Browser -> Edit -> Options for "Skyrim*.exe" -> Program Information -> Compiler.
+
+After this, the RecoverClassesFromRTTIScript.java and related scripts should be able to analyze the exe.
 
 ### Load the pdb files
 Add to your imports folder the pdb file found in the archive available here in the optional files: https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=files
@@ -70,7 +76,7 @@ In CodeBrowser, Analysis -> Auto-Analyze
 Use the defaults option, and launch the analysis. Wait (around 10 minutes on my computer (10900KF cpu)).
 File -> Save all.
 
-## Retro-engineering Skyrim
+## reverse-engineering Skyrim
 ### Hooks
 Mods modify skyrim behaviour through different ways: replacing resources like textures or sounds, adding plugins, or modifying directly the skyrim binary code. To modify the binary code, we declare new code which will begin when a certain memory address of the skyrim binary is attained, and will come back to (that|another?) address when it's finished running. We "hook" on these addresses.
 
