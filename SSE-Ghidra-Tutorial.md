@@ -44,19 +44,34 @@ About the messages:
 
 Ghidra does not properly detect the compiler type and will mark it as `unknown`. Change it to `visualstudio:unknown`. This can be found in the Code Browser -> Edit -> Options for "Skyrim*.exe" -> Program Information -> Compiler.
 
-After this, the RecoverClassesFromRTTIScript.java and related scripts should be able to analyze the exe.
+After this, the RecoverClassesFromRTTIScript.java and related scripts should be able to analyze the exe after [auto analysis.](#rtti-demangling)
 
-### Load the pdb files
-Add to your imports folder the pdb file found in the archive available here in the optional files: https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=files
+### Load the PDB files
+These reverse engineered PDB files will help identify addresses, data types and attribute names. This must be done **BEFORE** auto-analysis for best results.
 
-Add the pdb you'll find there too: -------
+1. Right-click on the exe -> Open with -> CodeBrowser. Select ‘No’ when asked to analyze the program.
+2. In CodeBrowser, File -> Load PDB File.
+3. There is a warning below on the "Config..." button, click on it and set your symbols folder. I've set mine as "C:\Games\Ghidra\SE 1.5.97 symbols".
+4. In PDB location, select your pdb/xml file, then click on Load.
 
-These reverse engineered PDB files will help identify SkyrimSSE addresses and attribute names.
+#### Game specific PDBs
+This will have function names and some data types.
 
-Right-click on the exe -> Open with -> CodeBrowser. Select ‘No’ when asked to analyze the program.
-In CodeBrowser, File -> Load PDB File.
-There is a warning below on the "Config..." button, click on it and set your symbols folder. I've set mine as "C:\Games\Ghidra\SE 1.5.97 symbols".
-In PDB location, select your pdb file, then click on Load. Do this for both pdb files.
+Skyrim
+* https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=files
+
+Fallout
+* https://www.nexusmods.com/fallout4/mods/64880
+
+#### CommonLib pdbs
+
+The latest RE work can be found in various commonlib libraries. Those PDBs may be imported to provide data structures. You will need a fixed version of Ghidra with this [commit](https://github.com/rollingrock/ghidra/pull/1)
+
+1. Build commonlib which outputs a PDB. Most are configured to produce a PDB for everything, but try the Debug preset too.
+2. Use the Ghidra script `CreatePdbXmlFilesScript.java` to convert to XML. (needed due to a bug importing PDBs directly).
+3. Optionally clean up the name space to avoid Commonlib namespaces like `RE`. See https://github.com/Starfield-Reverse-Engineering/CommonLibSF/pull/221/files for an example.
+4. If you've previously imported a PDB, you will need to go to `Edit` -> `Options for "[whatever]EXE"` -> `Program Information` and unclick `PDB Loaded`.
+5. [Load with xml file](#load-the-pdb-files).
 
 About the messages:
 
@@ -71,10 +86,18 @@ _To Be Confirmed:_
 * _I wonder about the "Config..." button warning. Should we have configured ghidra a certain way first? Check in the ghidra doc._
 * _Is it really ok to just ignore those warnings? If you know the answers to these questions, please let me know._
 
-### Analyze the skyrim executable
+### Analyze the executable
 In CodeBrowser, Analysis -> Auto-Analyze
 Use the defaults option, and launch the analysis. Wait (around 10 minutes on my computer (10900KF cpu)).
 File -> Save all.
+
+### RTTI Demangling
+After Auto-analysis RTTI data may be available to populate classes. It is only partially working. At a minimum, you need to modify Ghidra based on Rollingrock's [latest commit](https://github.com/rollingrock/ghidra/commit/fac33ff4a037dbb04e6f6367213c1f19e372a480). This is a hack to get it to work and will eventually be PRed upstream once it's more clean. 
+
+Run the following scripts:
+1. RunRttiAnalyzerScript.java
+2. FixUpRttiAnalysisScript.java
+3. RecoverClassesFromRTTIScript.java (note, this can only be run once apparently).
 
 ## reverse-engineering Skyrim
 ### Hooks
@@ -106,7 +129,19 @@ For the project justifying this tutorial, I'm looking at 3 addresses for Skyrim 
 # Credits
 XXX
 
-# Scripts
+# Resources
+## Skyrim
+* [CommonlibSSE](https://github.com/powerof3/CommonLibSSE) - Latest SE
+* [CommonlibVR](https://github.com/alandtse/CommonLibVR) - Latest VR and NG builds
+
+### Fallout
+* [CommonlibF4](https://github.com/shad0wshayd3-FO4/CommonLibF4) - Latest F4 Next Gen Update
+* [CommonlibF4NG](https://github.com/alandtse/CommonLibF4) - Latest VR/Flat. Thisis meant for NG (single dll).
+
+### Starfield
+* [CommonlibSF](https://github.com/Starfield-Reverse-Engineering/CommonLibSF) - Latest Starfield
+
+## Ghidra Scripts
 * https://github.com/rollingrock/ghidraTools
 * https://github.com/Thiago099/ghidra_scripts
 * https://github.com/Thiago099/ghidra_scripts_fast
