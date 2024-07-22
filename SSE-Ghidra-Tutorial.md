@@ -137,11 +137,4 @@ XXX
 * https://github.com/Thiago099/ghidra_scripts_fast
 
 # TODO
-* Bookmarks, comments, functions, function signatures, variables, types
-* Version track to other versions (1.6.640, 1.6.353, VR)
-* After done, do version tracking and do auto version analysis. That may take a few days to process though.
-* There's a types.h floating on the the re server with 1.5.97 data structures from like 3 years ago to get started.
-* We really need some tooling to just convert commonlib to something importable for types
-* Convert the available Skyrim SE IDA rename scripts to be compatible with Ghidra. meh321 has made an IDA rename script for Skyrim SE 1.5.97.0 available in the utilities channel of the SkyrimSE RE server, and the Address Library Manager/Database will provide with rename scripts for Skyrim SE 1.6+. https://github.com/meh321/AddressLibraryDatabase
-* The latest version of the Address Library Manager is available here: https://github.com/meh321/AddressLibraryManager/releases/tag/3
-* look at the resources on MP reverse-engineering channel
+https://github.com/DaymareOn/SSE-Ghidra-Tutorial/issues/1
