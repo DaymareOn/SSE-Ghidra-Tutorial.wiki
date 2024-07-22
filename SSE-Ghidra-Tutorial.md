@@ -44,7 +44,7 @@ About the messages:
 
 Ghidra does not properly detect the compiler type and will mark it as `unknown`. Change it to `visualstudio:unknown`. This can be found in the Code Browser -> Edit -> Options for "Skyrim*.exe" -> Program Information -> Compiler.
 
-After this, the RecoverClassesFromRTTIScript.java and related scripts should be able to analyze the exe after [auto analysis.](#rtti-demangling)
+After this, the `RecoverClassesFromRTTIScript.java` and related scripts should be able to analyze the exe after [auto analysis.](#rtti-demangling)
 
 ### Load the PDB files
 These reverse engineered PDB files will help identify addresses, data types and attribute names. This must be done **BEFORE** auto-analysis for best results.
@@ -92,14 +92,14 @@ Use the defaults option, and launch the analysis. Wait (around 10 minutes on my 
 File -> Save all.
 
 ### RTTI Demangling
-After Auto-analysis RTTI data may be available to populate classes. It is only partially working. At a minimum, you need to modify Ghidra based on Rollingrock's [latest commit](https://github.com/rollingrock/ghidra/commit/fac33ff4a037dbb04e6f6367213c1f19e372a480). This is a hack to get it to work and will eventually be PRed upstream once it's more clean. 
+After Auto-analysis RTTI data may be available to populate classes. It is only partially working. At a minimum, you need to modify Ghidra based on Rollingrock's up to this [latest commit](https://github.com/rollingrock/ghidra/commit/fac33ff4a037dbb04e6f6367213c1f19e372a480). This is a hack to get it to work and will eventually be PRed upstream once it's more clean. 
 
 Run the following scripts:
 1. RunRttiAnalyzerScript.java
 2. FixUpRttiAnalysisScript.java
 3. RecoverClassesFromRTTIScript.java (note, this can only be run once apparently).
 
-## reverse-engineering Skyrim
+## Reverse-engineering Skyrim
 ### Hooks
 Mods modify skyrim behaviour through different ways: replacing resources like textures or sounds, adding plugins, or modifying directly the skyrim binary code. To modify the binary code, we declare new code which will begin when a certain memory address of the skyrim binary is attained, and will come back to (that|another?) address when it's finished running. We "hook" on these addresses.
 
@@ -115,16 +115,6 @@ For the project justifying this tutorial, I'm looking at 3 addresses for Skyrim 
 * 0x003D87B0: BSFaceGenNiNode_SkinAllGeometry
 * 0x003D8840: BSFaceGenNiNode_SkinSingleGeometry
 * BSFaceGenNiNode_SkinSingleGeometry_bug = BSFaceGenNiNode_SkinSingleGeometry + 0x96 The 2 first addresses are the beginning of two functions of the class BSFaceGenNiNode, that the FSMP code names SkinAllGeometry and SkinSingleGeometry. The class BSFaceGenNiNode has been defined by SKSE, on which FSMP is based.
-
-# TODO
-* Bookmarks, comments, functions, function signatures, variables, types
-* Version track to other versions (1.6.640, 1.6.353, VR)
-* After done, do version tracking and do auto version analysis. That may take a few days to process though.
-* There's a types.h floating on the the re server with 1.5.97 data structures from like 3 years ago to get started.
-* We really need some tooling to just convert commonlib to something importable for types
-* Convert the available Skyrim SE IDA rename scripts to be compatible with Ghidra. meh321 has made an IDA rename script for Skyrim SE 1.5.97.0 available in the utilities channel of the SkyrimSE RE server, and the Address Library Manager/Database will provide with rename scripts for Skyrim SE 1.6+. https://github.com/meh321/AddressLibraryDatabase
-* The latest version of the Address Library Manager is available here: https://github.com/meh321/AddressLibraryManager/releases/tag/3
-* look at the resources on MP reverse-engineering channel
 
 # Credits
 XXX
@@ -145,3 +135,13 @@ XXX
 * https://github.com/rollingrock/ghidraTools
 * https://github.com/Thiago099/ghidra_scripts
 * https://github.com/Thiago099/ghidra_scripts_fast
+
+# TODO
+* Bookmarks, comments, functions, function signatures, variables, types
+* Version track to other versions (1.6.640, 1.6.353, VR)
+* After done, do version tracking and do auto version analysis. That may take a few days to process though.
+* There's a types.h floating on the the re server with 1.5.97 data structures from like 3 years ago to get started.
+* We really need some tooling to just convert commonlib to something importable for types
+* Convert the available Skyrim SE IDA rename scripts to be compatible with Ghidra. meh321 has made an IDA rename script for Skyrim SE 1.5.97.0 available in the utilities channel of the SkyrimSE RE server, and the Address Library Manager/Database will provide with rename scripts for Skyrim SE 1.6+. https://github.com/meh321/AddressLibraryDatabase
+* The latest version of the Address Library Manager is available here: https://github.com/meh321/AddressLibraryManager/releases/tag/3
+* look at the resources on MP reverse-engineering channel
