@@ -109,3 +109,4 @@ XXX
 # Scripts
 * https://github.com/rollingrock/ghidraTools
 * https://github.com/Thiago099/ghidra_scripts
+* https://github.com/Thiago099/ghidra_scripts_fast
