@@ -107,5 +107,5 @@ For the project justifying this tutorial, I'm looking at 3 addresses for Skyrim 
 XXX
 
 # Scripts
-https://github.com/rollingrock/ghidraTools
-https://github.com/Thiago099/ghidra_scripts
+* https://github.com/rollingrock/ghidraTools
+* https://github.com/Thiago099/ghidra_scripts
